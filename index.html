@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A clean startup landing page with an intro, contact form and data table." />
+  <title>Launchly — Build What's Next</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Launchly home">
+        <span class="brand-mark">L</span><span>launchly<span class="brand-dot">.</span></span>
+      </a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a class="active" href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#data">Our data</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-line"></span> THINK BIG. START NOW.</span>
+          <h1>Build something<br><span>extraordinary.</span></h1>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+          <a class="primary-button" href="#contact">Get in touch <span aria-hidden="true">→</span></a>
+          <div class="hero-note"><span class="note-dot"></span> Ideas become impact when you take the first step.</div>
+        </div>
+        <div class="hero-visual">
+          <div class="visual-orbit orbit-one"></div>
+          <div class="visual-orbit orbit-two"></div>
+          <div class="visual-card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Jeff%20Bezos%202005.jpg" alt="Jeff Bezos at a technology conference" />
+          </div>
+          <div class="floating-tag"><span class="tag-icon">✦</span><span><strong>Think forward</strong><small>Make it happen</small></span></div>
+          <span class="visual-spark spark-one">✳</span>
+          <span class="visual-spark spark-two">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section section" id="contact">
+      <div class="container contact-grid">
+        <div class="section-intro">
+          <span class="eyebrow"><span class="eyebrow-line"></span> LET'S CONNECT</span>
+          <h2>Have an idea?<br><span>Let's talk.</span></h2>
+          <p>Tell us a little about what you're working on. We'd love to hear from you.</p>
+          <div class="contact-detail"><span class="detail-icon">✉</span><span><small>EMAIL US</small><strong>hello@launchly.com</strong></span></div>
+        </div>
+        <form class="contact-form" action="#" method="post">
+          <div class="form-row">
+            <label>Full name<input type="text" name="name" placeholder="Your name" required></label>
+            <label>Email address<input type="email" name="email" placeholder="you@example.com" required></label>
+          </div>
+          <label>Subject<input type="text" name="subject" placeholder="How can we help?"></label>
+          <label>Your message<textarea name="message" rows="5" placeholder="Write your message here..." required></textarea></label>
+          <button class="primary-button" type="submit">Send message <span aria-hidden="true">→</span></button>
+        </form>
+      </div>
+    </section>
+
+    <section class="data-section section" id="data">
+      <div class="container">
+        <div class="table-heading">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-line"></span> THE NUMBERS</span>
+            <h2>Our latest <span>snapshot.</span></h2>
+          </div>
+          <p>A quick look at the people and progress<br>behind the work.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>#</th><th>Name</th><th>Position</th><th>Location</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="row-number">01</td><td><strong>Alex Morgan</strong></td><td>Product Designer</td><td>New York, USA</td><td><span class="status active-status">Active</span></td></tr>
+              <tr><td class="row-number">02</td><td><strong>Jamie Lee</strong></td><td>Software Engineer</td><td>London, UK</td><td><span class="status active-status">Active</span></td></tr>
+              <tr><td class="row-number">03</td><td><strong>Taylor Smith</strong></td><td>Growth Lead</td><td>Singapore</td><td><span class="status pending-status">In review</span></td></tr>
+              <tr><td class="row-number">04</td><td><strong>Jordan Patel</strong></td><td>Marketing Manager</td><td>Toronto, Canada</td><td><span class="status active-status">Active</span></td></tr>
+            </tbody>
+            <tfoot>
+              <tr><td colspan="3">Showing <strong>4</strong> of <strong>4</strong> entries</td><td colspan="2" class="table-footer-right">Updated just now <span class="refresh-dot">●</span></td></tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner"><a class="brand footer-brand" href="#home"><span class="brand-mark">L</span><span>launchly<span class="brand-dot">.</span></span></a><p>© 2025 Launchly. Made for what's next.</p><a href="#home" class="back-top">Back to top ↑</a></div>
+  </footer>
+  <script>
+    const toggle = document.querySelector('.menu-toggle');
+    const links = document.querySelector('.nav-links');
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      links.classList.toggle('open');
+    });
+    links.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }));
+    document.querySelector('.contact-form').addEventListener('submit', event => {
+      event.preventDefault();
+      alert('Thanks for reaching out! This demo form is ready to connect to a backend.');
+    });
+  </script>
+</body>
+</html>
